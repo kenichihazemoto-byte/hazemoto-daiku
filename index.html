@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="資材">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <title>ハゼモト建設 資材アプリ</title>
 <style>
 :root{
@@ -1053,6 +1056,9 @@ $("#b-reset").onclick=()=>{ if(!confirm(t("resetAsk")))return;
   const c=new URLSearchParams(location.search).get("c");
   if(c&&ITEMS.some(i=>i.code===c)){query=c;$("#q").value=c;$("#qc").hidden=false;renderList();
     setTimeout(()=>openQty(c,"use"),350)}
+  // 電波が無くてもアプリが起動できるようにする
+  if("serviceWorker" in navigator && location.protocol==="https:")
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 </body>
